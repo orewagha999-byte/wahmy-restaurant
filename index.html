@@ -7,7 +7,7 @@
 <meta name="description" content="Wahmy: burgers, crispy chicken, pizza, pasta and desserts. More than just a meal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍔%3C/text%3E%3C/svg%3E">
 <title>Wahmy — More than just a meal</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;600;800&amp;family=Cairo:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
 :root{--red:#e10600;--red2:#ff2a1f;--black:#0b0909;--ink:#111;--white:#f6f2ee;--mute:#9a948e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
@@ -100,12 +100,22 @@ footer small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px;
 @media(min-width:800px){.about{grid-template-columns:1.2fr 1fr;align-items:end}.list{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.nl{display:flex;gap:34px}.cart{left:auto;width:430px;top:0;max-height:none;border-radius:0;border-top:0;border-left:1px solid #ffffff18;transform:translateX(105%)}.cart.open{transform:none}}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;color:#111;padding:10px 16px;border-radius:99px;font:700 13px Archivo,sans-serif;opacity:0;pointer-events:none;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:799px){.cart-fab{right:16px;text-align:center;font-size:14px;padding:17px 20px}}
+h1,.mq,.logo,footer h2,.stats b{direction:ltr}
+html[dir=rtl] *{letter-spacing:0!important}
+html[dir=rtl] body,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select,html[dir=rtl] .row .n em{font-family:Cairo,Archivo,system-ui,sans-serif}
+html[dir=rtl] .d{font-family:Cairo,sans-serif;text-transform:none;font-weight:800}
+html[dir=rtl] h1.d,html[dir=rtl] footer h2.d,html[dir=rtl] .logo.d{font-family:Anton,Impact,sans-serif;text-transform:uppercase}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;color:var(--white);border:1.5px solid #ffffff40;border-radius:99px;padding:10px 16px;font:700 14px Cairo,Archivo,sans-serif;cursor:pointer;transition:.25s}.lang:hover{border-color:var(--red)}
+#order{padding-top:6vh}
+#order .cart{position:static!important;transform:none!important;width:auto!important;max-width:760px;margin:0 auto;max-height:none!important;border:1px solid #ffffff18!important;border-radius:28px!important;padding:5vh 5vw!important;overflow:visible!important}
+#order .cart-h .x{display:none}.cl .empty{color:var(--mute);padding:14px 0}
 @media(prefers-reduced-motion:reduce){.grain,.mq div{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><div class="grain"></div>
-<nav><a class="logo d" href="#top"><i></i>Wahmy</a><div class="nl"><a href="#about" data-go="#about">About</a><a href="#menu" data-go="#menu">Menu</a><a href="#combos" data-go="#combos">Combos</a></div><a class="btn" href="#menu" data-go="#menu">Order now</a></nav>
+<nav><a class="logo d" href="#top"><i></i>Wahmy</a><div class="nl"><a href="#about" data-go="#about">About</a><a href="#menu" data-go="#menu">Menu</a><a href="#combos" data-go="#combos">Combos</a></div><div class="navr"><button class="lang" id="lang">عربي</button><a class="btn" href="#menu" data-go="#menu">Order now</a></div></nav>
 <main id="top">
 <section class="hero">
   <div class="tag"><span>FOOD • DRINKS • DESSERTS</span></div>
@@ -138,6 +148,7 @@ footer small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px;
   <div class="menuh"><h2 class="d rv">Wahmy <em>combos</em></h2><p>BUILT TO BE SHARED</p></div>
   <div class="grid" id="grid"></div>
 </section>
+<section id="order"><div id="order-box"></div></section>
 </main>
 
 <footer>
@@ -159,12 +170,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const DB=window.WAHMY_DATA||{cats:[],combos:[],site:{}};
 DB.site=Object.assign({sub:$('.sub p').textContent,about:$('.about p').textContent,foot:$('footer small').textContent},DB.site);
 $('.sub p').textContent=DB.site.sub;$('.about p').textContent=DB.site.about;$('footer small').textContent=DB.site.foot;
+let LANG='en';try{LANG=localStorage.getItem('wl')==='ar'?'ar':'en'}catch(e){}
+const T={en:{about:'About',menu:'Menu',combos:'Combos',orderNow:'Order now',tag:'FOOD • DRINKS • DESSERTS',seeMenu:'See the menu',combosBtn:'Combos',scroll:'SCROLL',aboutH:'More than<br>just a <em>meal.</em>',menuH:'The <em>menu</em>',menuP:'ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER',combosH:'Wahmy <em>combos</em>',combosP:'BUILT TO BE SHARED',bigF:'More than just a meal.',top:'Back to top',st1:'Categories',st2:'Combos',st3:'Menu items',mq:'Burgers|Crispy Chicken|Pizza|Pasta|Wahmy Combos|Desserts',add:'Add',added:'Added',item:'item',items:'items',view:'View order',total:'Total',yourOrder:'Your order',empty:'Your order is empty. Tap + on any dish.',name:'Your name',phone:'Phone number',addr:'Full delivery address (street, building, floor, apartment)',area:'Area / nearby landmark',notes:'Notes (optional)',place:'Place order',cod:'Cash on delivery',card:'Card on delivery',errFields:'Please add your name, phone and address.',errPhone:'Please enter a valid phone number.',errWait:'Please wait a moment before sending again.',notOpen:'Online ordering is not open yet.',sentWA:'Opening WhatsApp. Press Send there to confirm your order.',sentMail:'Opening your email app. Press Send to confirm your order.'},
+ar:{about:'عن وهمي',menu:'القائمة',combos:'العروض',orderNow:'اطلب الآن',tag:'أكل • مشروبات • حلويات',seeMenu:'شوف القائمة',combosBtn:'العروض',scroll:'اسحب',aboutH:'أكتر من مجرد<br><em>وجبة.</em>',menuH:'قائمة <em>الطعام</em>',menuP:'كل الأسعار بالجنيه المصري · اضغط + للإضافة لطلبك',combosH:'عروض <em>وهمي</em>',combosP:'مصممة للمشاركة',bigF:'أكتر من مجرد وجبة.',top:'للأعلى',st1:'الأقسام',st2:'العروض',st3:'أصناف',mq:'برجر|فراخ كرسبي|بيتزا|مكرونة|عروض وهمي|حلويات',add:'أضف',added:'تمت الإضافة',item:'صنف',items:'أصناف',view:'عرض الطلب',total:'الإجمالي',yourOrder:'طلبك',empty:'طلبك فارغ. اضغط + على أي صنف.',name:'الاسم',phone:'رقم الموبايل',addr:'العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة)',area:'المنطقة / علامة مميزة قريبة',notes:'ملاحظات (اختياري)',place:'تأكيد الطلب',cod:'الدفع عند الاستلام (كاش)',card:'الدفع بالكارت عند الاستلام',errFields:'من فضلك اكتب الاسم والموبايل والعنوان.',errPhone:'من فضلك اكتب رقم موبايل صحيح.',errWait:'استنى لحظة قبل الإرسال مرة تانية.',notOpen:'الطلب أونلاين لسه مش متاح.',sentWA:'هيتفتح واتساب. اضغط إرسال هناك لتأكيد طلبك.',sentMail:'هيتفتح الإيميل. اضغط إرسال لتأكيد طلبك.'}};
+const t=k=>T[LANG][k],nm=o=>LANG==='ar'&&o.a?o.a:o.n,inc=o=>LANG==='ar'&&o.ia?o.ia:o.i,site=k=>LANG==='ar'&&DB.site[k+'_a']?DB.site[k+'_a']:DB.site[k],CUR=()=>LANG==='ar'?'ج.م':'EGP';
 {const sn=[...document.querySelectorAll('[data-n]')],sl=[...document.querySelectorAll('.stats small')];[[DB.cats.length,'Categories'],[DB.combos.length,'Combos'],[DB.cats.reduce((a,c)=>a+c.items.length,0),'Menu items']].forEach(([v,l],i)=>{sn[i].dataset.n=v;sl[i].textContent=l})}
 $('#mq').innerHTML=('<span class="d">Burgers</span><span class="d">Crispy Chicken</span><span class="d">Pizza</span><span class="d">Pasta</span><span class="d">Wahmy Combos</span><span class="d">Desserts</span>').repeat(4);
 const tabs=$('#tabs'),list=$('#list'),btns=[],pill=document.createElement('div');pill.className='pill';tabs.appendChild(pill);let cur=0;
-DB.cats.forEach(c=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>show(c,b);tabs.appendChild(b);btns.push(b)});
+DB.cats.forEach(c=>{const b=document.createElement('button');b.textContent=nm(c);b.onclick=()=>show(c,b);tabs.appendChild(b);btns.push(b)});
 let curCat;const GL='ABCDEFGHJKLMNOPRSTUVWXYZ0123456789#%&@*';
-const rowHTML=it=>`<span class="n"><b class="nm">${esc(it.n)}</b>${it.d?`<em>${esc(it.d)}</em>`:''}</span><span class="dots"></span><span class="p"><i class="pv">${+it.p||0}</i><small>EGP</small></span><button class="plus" aria-label="Add to order">+</button>`;
+const rowHTML=it=>`<span class="n"><b class="nm">${esc(nm(it))}</b>${it.d?`<em>${esc(it.d)}</em>`:''}</span><span class="dots"></span><span class="p"><i class="pv">${+it.p||0}</i><small>${CUR()}</small></span><button class="plus" aria-label="Add to order">+</button>`;
 function scr(el,to,d,dl){
   el._t&&el._t.kill();
   const from=el.textContent,L=Math.max(from.length,to.length),o={p:0};
@@ -179,7 +194,7 @@ function morph(c){
   const rows=[...list.children].filter(r=>!r.classList.contains('gone'));
   c.items.forEach((it,i)=>{let r=rows[i];
     if(!r){r=document.createElement('div');r.className='row';r.innerHTML=rowHTML(it);list.appendChild(r);gsap.from(r,{y:30,opacity:0,duration:.7,delay:.2+i*.04,ease:'power3.out'});return}
-    scr(r.querySelector('.nm'),it.n,.9,i*.05);
+    scr(r.querySelector('.nm'),nm(it),.9,i*.05);
     const n=r.querySelector('.n'),em=n.querySelector('em');
     if(it.d){if(em)em.textContent=it.d;else n.insertAdjacentHTML('beforeend','<em>'+esc(it.d)+'</em>')}else if(em)em.remove();
     const pv=r.querySelector('.pv'),o={v:+pv.textContent||0};pv._t&&pv._t.kill();
@@ -189,43 +204,43 @@ function morph(c){
   gsap.delayedCall(1.1,()=>ScrollTrigger.refresh());
 }
 const cl=(s,n)=>String(s).replace(/[\u0000-\u001f\u007f<>]/g,' ').slice(0,n);let cooldown=0;
-const cart=new Map(),fmt=n=>n+' EGP',tot=()=>[...cart.values()].reduce((a,l)=>a+l.p*l.q,0),cnt=()=>[...cart.values()].reduce((a,l)=>a+l.q,0);
+const cart=new Map(),fmt=n=>n+' '+CUR(),tot=()=>[...cart.values()].reduce((a,l)=>a+l.p*l.q,0),cnt=()=>[...cart.values()].reduce((a,l)=>a+l.q,0);
 const wa=()=>{let n=String(DB.site.wa||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='2'+n;return n};
 const cf=document.createElement('button');cf.className='cart-fab';
 const cp=document.createElement('aside');cp.className='cart';cp.setAttribute('data-lenis-prevent','');
-cp.innerHTML='<div class="cart-h"><b class="d">Your order</b><button class="x" aria-label="Close">\u2715</button></div><div class="cl"></div><div class="ct"></div><div class="cf"><input id="o-n" placeholder="Your name" autocomplete="name"><input id="o-p" placeholder="Phone number" inputmode="tel" autocomplete="tel"><textarea id="o-a" rows="2" placeholder="Full delivery address (street, building, floor, apartment)"></textarea><input id="o-r" placeholder="Area / nearby landmark" autocomplete="off"><select id="o-m"><option>Cash on delivery</option><option>Card on delivery</option></select><textarea id="o-t" rows="2" placeholder="Notes (optional)"></textarea><button class="btn" id="o-s">Place order</button><p class="cn"></p></div>';
-document.body.append(cf,cp);
+cp.innerHTML='<div class="cart-h"><b class="d">Your order</b><button class="x" aria-label="Close">\u2715</button></div><div class="cl"></div><div class="ct"></div><div class="cf"><input id="o-n" placeholder="Your name" autocomplete="name"><input id="o-p" placeholder="Phone number" inputmode="tel" autocomplete="tel"><textarea id="o-a" rows="2" placeholder="Full delivery address (street, building, floor, apartment)"></textarea><input id="o-r" placeholder="Area / nearby landmark" autocomplete="off"><select id="o-m"><option value="Cash on delivery">Cash on delivery</option><option value="Card on delivery">Card on delivery</option></select><textarea id="o-t" rows="2" placeholder="Notes (optional)"></textarea><button class="btn" id="o-s">Place order</button><p class="cn"></p></div>';
+document.body.append(cf);$('#order-box').append(cp);
 function paint(){
-  const n=cnt();cf.classList.toggle('show',n>0);cf.textContent='\ud83d\uded2 '+n+(n>1?' items':' item')+' \u00b7 '+fmt(tot())+' \u00b7 View order';
-  const cl=cp.querySelector('.cl');cl.replaceChildren();
+  const n=cnt();cf.classList.toggle('show',n>0);cf.textContent='\ud83d\uded2 '+n+' '+(n>1?t('items'):t('item'))+' \u00b7 '+fmt(tot())+' \u00b7 '+t('view');
+  const cl=cp.querySelector('.cl');cl.replaceChildren();if(!n){const e=document.createElement('div');e.className='empty';e.textContent=t('empty');cl.append(e)}
   cart.forEach((l,k)=>{const r=document.createElement('div');r.className='cr';
-    const s=document.createElement('span');s.textContent=k;const q=document.createElement('div');q.className='q';
+    const s=document.createElement('span');s.textContent=LANG==='ar'&&l.a?l.a:k;const q=document.createElement('div');q.className='q';
     [['\u2212',-1],[l.q,0],['+',1]].forEach(([t,d])=>{const e=document.createElement(d?'button':'i');e.textContent=t;if(d)e.onclick=()=>{l.q+=d;if(l.q<1)cart.delete(k);paint()};q.append(e)});
     const pr=document.createElement('b');pr.textContent=fmt(l.p*l.q);r.append(s,q,pr);cl.append(r)});
-  cp.querySelector('.ct').textContent='Total  '+fmt(tot());
-  cp.querySelector('.cn').textContent=(wa()||DB.site.email)?'':'Online ordering is not open yet.';
+  cp.querySelector('.ct').textContent=t('total')+'  '+fmt(tot());
+  cp.querySelector('.cn').textContent=(wa()||DB.site.email)?'':t('notOpen');
   if(!n)cp.classList.remove('open');
 }
 const ts=document.createElement('div');ts.className='toast';document.body.append(ts);const toast=t=>{ts.textContent=t;gsap.killTweensOf(ts);gsap.fromTo(ts,{xPercent:-50,y:20,opacity:0},{xPercent:-50,y:0,opacity:1,duration:.3,onComplete:()=>gsap.to(ts,{opacity:0,y:-10,delay:1.2,duration:.4})})};
-const add=(n,p)=>{const l=cart.get(n)||{p,q:0};if(l.q>=20||(cart.size>=30&&!cart.has(n)))return;l.q++;l.p=p;cart.set(n,l);paint();toast('Added: '+n+' (x'+l.q+')');gsap.fromTo(cf,{scale:1.18},{scale:1,duration:.5,ease:'back.out(3)'})};
-list.addEventListener('click',e=>{const b=e.target.closest('.plus');if(!b||!curCat)return;const i=[...list.children].filter(x=>!x.classList.contains('gone')).indexOf(b.closest('.row')),it=curCat.items[i];if(it)add(it.n,+it.p||0)});
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-combo]');if(!b)return;const c=DB.combos[+b.dataset.combo];if(c)add(c.n,+c.p||0)});
-cf.onclick=()=>cp.classList.add('open');cp.querySelector('.x').onclick=()=>cp.classList.remove('open');
+const add=(n,p,a)=>{const l=cart.get(n)||{p,q:0};l.a=a;if(l.q>=20||(cart.size>=30&&!cart.has(n)))return;l.q++;l.p=p;cart.set(n,l);paint();toast(t('added')+': '+(LANG==='ar'&&a?a:n)+' x'+l.q);gsap.fromTo(cf,{scale:1.18},{scale:1,duration:.5,ease:'back.out(3)'})};
+list.addEventListener('click',e=>{const b=e.target.closest('.plus');if(!b||!curCat)return;const i=[...list.children].filter(x=>!x.classList.contains('gone')).indexOf(b.closest('.row')),it=curCat.items[i];if(it)add(it.n,+it.p||0,it.a)});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-combo]');if(!b)return;const c=DB.combos[+b.dataset.combo];if(c)add(c.n,+c.p||0,c.a)});
+cf.onclick=()=>lenis.scrollTo('#order',{duration:1.4});cp.querySelector('.x').onclick=()=>cp.classList.remove('open');
 cp.querySelector('#o-s').onclick=()=>{
   const v=id=>cl(cp.querySelector(id).value.trim(),id==='#o-n'?60:id==='#o-p'?20:300),nm=v('#o-n'),ph=v('#o-p'),ad=v('#o-a'),ar=v('#o-r'),pm=cp.querySelector('#o-m').value,cn=cp.querySelector('.cn');
-  if(!wa()&&!DB.site.email){cn.textContent='Online ordering is not open yet.';return}
-  if(!nm||!ph||!ad){cn.textContent='Please add your name, phone and address.';return}
-  if(!/^[+\d][\d\s()+-]{6,19}$/.test(ph)){cn.textContent='Please enter a valid phone number.';return}
-  if(cooldown>Date.now()){cn.textContent='Please wait a moment before sending again.';return}cooldown=Date.now()+8000;
+  if(!wa()&&!DB.site.email){cn.textContent=t('notOpen');return}
+  if(!nm||!ph||!ad){cn.textContent=t('errFields');return}
+  if(!/^[+\d][\d\s()+-]{6,19}$/.test(ph)){cn.textContent=t('errPhone');return}
+  if(cooldown>Date.now()){cn.textContent=t('errWait');return}cooldown=Date.now()+8000;
   let m='*New Wahmy order*\n\nName: '+nm+'\nPhone: '+ph+'\nAddress: '+ad+(ar?'\nArea: '+ar:'')+'\nPayment: '+pm+'\n\n';
-  cart.forEach((l,k)=>{m+=l.q+'x '+k+' - '+fmt(l.p*l.q)+'\n'});
-  m+='\n*Total: '+fmt(tot())+'*';const t=v('#o-t');if(t)m+='\nNotes: '+t;
+  cart.forEach((l,k)=>{m+=l.q+'x '+k+(l.a?' / '+l.a:'')+' - '+(l.p*l.q)+' EGP\n'});
+  m+='\n*Total: '+tot()+' EGP*';const t=v('#o-t');if(t)m+='\nNotes: '+t;
   const a=document.createElement('a');a.href=wa()?'https://wa.me/'+wa()+'?text='+encodeURIComponent(m):'mailto:'+encodeURIComponent(DB.site.email)+'?subject='+encodeURIComponent('New Wahmy order')+'&body='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
-  cn.textContent=wa()?'Opening WhatsApp. Press Send there to confirm your order.':'Opening your email app. Press Send to confirm your order.';
+  cn.textContent=wa()?t('sentWA'):t('sentMail');
 };
 function movePill(btn,now){
   gsap.to(pill,{x:btn.offsetLeft,width:btn.offsetWidth,height:btn.offsetHeight,duration:now?0:.7,ease:'back.out(1.3)'});
-  tabs.scrollTo({left:btn.offsetLeft-tabs.clientWidth/2+btn.offsetWidth/2,behavior:now?'auto':'smooth'});
+  if(LANG==='ar')btn.scrollIntoView({inline:'center',block:'nearest',behavior:now?'auto':'smooth'});else tabs.scrollTo({left:btn.offsetLeft-tabs.clientWidth/2+btn.offsetWidth/2,behavior:now?'auto':'smooth'});
 }
 function show(c,btn){curCat=c;
   const idx=btns.indexOf(btn),dir=idx>=cur?1:-1,first=!list.children.length;
@@ -347,6 +362,25 @@ gsap.utils.toArray('.card').forEach((c,i)=>{
 gsap.from('.panel',{y:80,opacity:0,duration:1.1,scrollTrigger:{trigger:'.panel',start:'top 90%'}});
 gsap.to('.mq div',{xPercent:-8,ease:'none',scrollTrigger:{scrub:1,start:0,end:'max'}});
 document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,o={v:0};gsap.to(o,{v:n,duration:2,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 90%'}})});
+function setLang(l){
+  LANG=l;try{localStorage.setItem('wl',l)}catch(e){}
+  const H=document.documentElement;H.lang=l;H.dir=l==='ar'?'rtl':'ltr';
+  [['.nl a:nth-child(1)','about'],['.nl a:nth-child(2)','menu'],['.nl a:nth-child(3)','combos'],['nav .navr .btn','orderNow'],['.tag span','tag'],['.cta a:nth-child(1)','seeMenu'],['.cta a:nth-child(2)','combosBtn'],['.scroll','scroll'],['.about h2','aboutH'],['#menu .menuh h2','menuH'],['#menu .menuh p','menuP'],['#combos .menuh h2','combosH'],['#combos .menuh p','combosP'],['footer .big','bigF'],['footer .btn','top']].forEach(([q,k])=>{const e=$(q);if(e)e.innerHTML=t(k)});
+  $('.sub p').textContent=site('sub');$('.about p').textContent=site('about');$('footer small').textContent=site('foot');
+  $('#lang').textContent=l==='ar'?'EN':'عربي';
+  const sl=document.querySelectorAll('.stats small');['st1','st2','st3'].forEach((k,i)=>{sl[i].textContent=t(k)});
+  $('#mq').innerHTML=t('mq').split('|').map(w=>'<span class="d">'+w+'</span>').join('').repeat(4);
+  btns.forEach((b,i)=>{b.textContent=nm(DB.cats[i])});
+  if(curCat)list.innerHTML=curCat.items.map(it=>`<div class="row">${rowHTML(it)}</div>`).join('');
+  [...$('#grid').children].forEach((el,i)=>{const o=DB.combos[i];if(!o)return;el.querySelector('h3').textContent=nm(o);el.querySelector('p').textContent=inc(o);el.querySelector('small').textContent=CUR();el.querySelector('.btn').textContent=t('add')});
+  cp.querySelector('.cart-h b').textContent=t('yourOrder');
+  [['#o-n','name'],['#o-p','phone'],['#o-a','addr'],['#o-r','area'],['#o-t','notes']].forEach(([q,k])=>{cp.querySelector(q).placeholder=t(k)});
+  const op=cp.querySelectorAll('#o-m option');op[0].textContent=t('cod');op[1].textContent=t('card');
+  cp.querySelector('#o-s').textContent=t('place');
+  paint();movePill(btns[cur],true);ScrollTrigger.refresh();
+}
+$('#lang').onclick=()=>setLang(LANG==='ar'?'en':'ar');
+setLang(LANG);
 });
 </script>
 </body></html>
