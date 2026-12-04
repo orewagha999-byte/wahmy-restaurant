@@ -96,8 +96,10 @@ footer small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px;
 .cr{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff14}.cr span{flex:1;font-weight:600}.cr b{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--red2);min-width:76px;text-align:right}
 .cr .q{display:flex;align-items:center;gap:8px}.cr .q i{font-style:normal;min-width:18px;text-align:center}.cr .q button{width:28px;height:28px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:#fff;cursor:pointer;font-size:16px}
 .ct{font-family:Anton,Impact,sans-serif;font-size:30px;margin:16px 0}
-.cf{display:grid;gap:10px}.cf input,.cf textarea{width:100%;background:#1b1717;color:var(--white);border:1px solid #ffffff1f;border-radius:12px;padding:13px 14px;font:600 15px Archivo,sans-serif}.cn{font-size:13px;color:var(--mute);min-height:18px}
+.cf{display:grid;gap:10px}.cf input,.cf textarea,.cf select{width:100%;background:#1b1717;color:var(--white);border:1px solid #ffffff1f;border-radius:12px;padding:13px 14px;font:600 15px Archivo,sans-serif}.cn{font-size:13px;color:var(--mute);min-height:18px}
 @media(min-width:800px){.about{grid-template-columns:1.2fr 1fr;align-items:end}.list{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.nl{display:flex;gap:34px}.cart{left:auto;width:430px;top:0;max-height:none;border-radius:0;border-top:0;border-left:1px solid #ffffff18;transform:translateX(105%)}.cart.open{transform:none}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;color:#111;padding:10px 16px;border-radius:99px;font:700 13px Archivo,sans-serif;opacity:0;pointer-events:none;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:799px){.cart-fab{right:16px;text-align:center;font-size:14px;padding:17px 20px}}
 @media(prefers-reduced-motion:reduce){.grain,.mq div{animation:none}}
 </style>
 </head>
@@ -126,7 +128,7 @@ footer small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px;
 
 <section id="menu">
   <div class="panel">
-    <div class="menuh"><h2 class="d rv">The <em>menu</em></h2><p>ALL PRICES IN EGP</p></div>
+    <div class="menuh"><h2 class="d rv">The <em>menu</em></h2><p>ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER</p></div>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"></div>
   </div>
@@ -191,34 +193,35 @@ const cart=new Map(),fmt=n=>n+' EGP',tot=()=>[...cart.values()].reduce((a,l)=>a+
 const wa=()=>{let n=String(DB.site.wa||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='2'+n;return n};
 const cf=document.createElement('button');cf.className='cart-fab';
 const cp=document.createElement('aside');cp.className='cart';cp.setAttribute('data-lenis-prevent','');
-cp.innerHTML='<div class="cart-h"><b class="d">Your order</b><button class="x" aria-label="Close">\u2715</button></div><div class="cl"></div><div class="ct"></div><div class="cf"><input id="o-n" placeholder="Your name" autocomplete="name"><input id="o-p" placeholder="Phone number" inputmode="tel" autocomplete="tel"><textarea id="o-a" rows="2" placeholder="Delivery address (or write: pickup)"></textarea><textarea id="o-t" rows="2" placeholder="Notes (optional)"></textarea><button class="btn" id="o-s">Place order</button><p class="cn"></p></div>';
+cp.innerHTML='<div class="cart-h"><b class="d">Your order</b><button class="x" aria-label="Close">\u2715</button></div><div class="cl"></div><div class="ct"></div><div class="cf"><input id="o-n" placeholder="Your name" autocomplete="name"><input id="o-p" placeholder="Phone number" inputmode="tel" autocomplete="tel"><textarea id="o-a" rows="2" placeholder="Full delivery address (street, building, floor, apartment)"></textarea><input id="o-r" placeholder="Area / nearby landmark" autocomplete="off"><select id="o-m"><option>Cash on delivery</option><option>Card on delivery</option></select><textarea id="o-t" rows="2" placeholder="Notes (optional)"></textarea><button class="btn" id="o-s">Place order</button><p class="cn"></p></div>';
 document.body.append(cf,cp);
 function paint(){
-  const n=cnt();cf.classList.toggle('show',n>0);cf.textContent='\ud83d\uded2 '+n+' \u00b7 '+fmt(tot());
+  const n=cnt();cf.classList.toggle('show',n>0);cf.textContent='\ud83d\uded2 '+n+(n>1?' items':' item')+' \u00b7 '+fmt(tot())+' \u00b7 View order';
   const cl=cp.querySelector('.cl');cl.replaceChildren();
   cart.forEach((l,k)=>{const r=document.createElement('div');r.className='cr';
     const s=document.createElement('span');s.textContent=k;const q=document.createElement('div');q.className='q';
     [['\u2212',-1],[l.q,0],['+',1]].forEach(([t,d])=>{const e=document.createElement(d?'button':'i');e.textContent=t;if(d)e.onclick=()=>{l.q+=d;if(l.q<1)cart.delete(k);paint()};q.append(e)});
     const pr=document.createElement('b');pr.textContent=fmt(l.p*l.q);r.append(s,q,pr);cl.append(r)});
   cp.querySelector('.ct').textContent='Total  '+fmt(tot());
-  cp.querySelector('.cn').textContent=wa()?'':'Online ordering is not open yet.';
+  cp.querySelector('.cn').textContent=(wa()||DB.site.email)?'':'Online ordering is not open yet.';
   if(!n)cp.classList.remove('open');
 }
-const add=(n,p)=>{const l=cart.get(n)||{p,q:0};if(l.q>=20||(cart.size>=30&&!cart.has(n)))return;l.q++;l.p=p;cart.set(n,l);paint();gsap.fromTo(cf,{scale:1.18},{scale:1,duration:.5,ease:'back.out(3)'})};
+const ts=document.createElement('div');ts.className='toast';document.body.append(ts);const toast=t=>{ts.textContent=t;gsap.killTweensOf(ts);gsap.fromTo(ts,{xPercent:-50,y:20,opacity:0},{xPercent:-50,y:0,opacity:1,duration:.3,onComplete:()=>gsap.to(ts,{opacity:0,y:-10,delay:1.2,duration:.4})})};
+const add=(n,p)=>{const l=cart.get(n)||{p,q:0};if(l.q>=20||(cart.size>=30&&!cart.has(n)))return;l.q++;l.p=p;cart.set(n,l);paint();toast('Added: '+n+' (x'+l.q+')');gsap.fromTo(cf,{scale:1.18},{scale:1,duration:.5,ease:'back.out(3)'})};
 list.addEventListener('click',e=>{const b=e.target.closest('.plus');if(!b||!curCat)return;const i=[...list.children].filter(x=>!x.classList.contains('gone')).indexOf(b.closest('.row')),it=curCat.items[i];if(it)add(it.n,+it.p||0)});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-combo]');if(!b)return;const c=DB.combos[+b.dataset.combo];if(c)add(c.n,+c.p||0)});
 cf.onclick=()=>cp.classList.add('open');cp.querySelector('.x').onclick=()=>cp.classList.remove('open');
 cp.querySelector('#o-s').onclick=()=>{
-  const v=id=>cl(cp.querySelector(id).value.trim(),id==='#o-n'?60:id==='#o-p'?20:300),nm=v('#o-n'),ph=v('#o-p'),ad=v('#o-a'),cn=cp.querySelector('.cn');
-  if(!wa()){cn.textContent='Online ordering is not open yet.';return}
+  const v=id=>cl(cp.querySelector(id).value.trim(),id==='#o-n'?60:id==='#o-p'?20:300),nm=v('#o-n'),ph=v('#o-p'),ad=v('#o-a'),ar=v('#o-r'),pm=cp.querySelector('#o-m').value,cn=cp.querySelector('.cn');
+  if(!wa()&&!DB.site.email){cn.textContent='Online ordering is not open yet.';return}
   if(!nm||!ph||!ad){cn.textContent='Please add your name, phone and address.';return}
   if(!/^[+\d][\d\s()+-]{6,19}$/.test(ph)){cn.textContent='Please enter a valid phone number.';return}
   if(cooldown>Date.now()){cn.textContent='Please wait a moment before sending again.';return}cooldown=Date.now()+8000;
-  let m='*New Wahmy order*\n\nName: '+nm+'\nPhone: '+ph+'\nAddress: '+ad+'\n\n';
+  let m='*New Wahmy order*\n\nName: '+nm+'\nPhone: '+ph+'\nAddress: '+ad+(ar?'\nArea: '+ar:'')+'\nPayment: '+pm+'\n\n';
   cart.forEach((l,k)=>{m+=l.q+'x '+k+' - '+fmt(l.p*l.q)+'\n'});
   m+='\n*Total: '+fmt(tot())+'*';const t=v('#o-t');if(t)m+='\nNotes: '+t;
-  const a=document.createElement('a');a.href='https://wa.me/'+wa()+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
-  cn.textContent='Opening WhatsApp. Press Send there to confirm your order.';
+  const a=document.createElement('a');a.href=wa()?'https://wa.me/'+wa()+'?text='+encodeURIComponent(m):'mailto:'+encodeURIComponent(DB.site.email)+'?subject='+encodeURIComponent('New Wahmy order')+'&body='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+  cn.textContent=wa()?'Opening WhatsApp. Press Send there to confirm your order.':'Opening your email app. Press Send to confirm your order.';
 };
 function movePill(btn,now){
   gsap.to(pill,{x:btn.offsetLeft,width:btn.offsetWidth,height:btn.offsetHeight,duration:now?0:.7,ease:'back.out(1.3)'});
