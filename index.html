@@ -126,6 +126,14 @@ nav .nl{display:flex!important;flex-direction:column;align-items:flex-end;gap:6p
 .dn{position:absolute;inset-inline-end:5vw;top:46%;display:flex;flex-direction:column;gap:10px}
 .dn button{width:6px;height:6px;border-radius:99px;border:0;background:#ffffff55;cursor:pointer;transition:.35s;padding:0}.dn button.on{height:26px;background:var(--red)}
 .scroll{display:none}
+section{padding:16vh 5vw}
+.hk[data-k]{margin:0 0 16px}
+.about h2,.menuh h2,.combos h2{font-size:clamp(44px,9vw,118px);line-height:.95}
+.panel{background:rgba(8,8,8,.5)!important;-webkit-backdrop-filter:blur(7px)!important;backdrop-filter:blur(7px)!important;border:1px solid #ffffff1c!important}
+.card{background:rgba(14,10,10,.5)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#order .cart{background:rgba(10,8,8,.55)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+footer .hk{margin-bottom:22px}
+.about .stats{margin-top:34px;border-top:1px solid #ffffff1c;padding-top:26px}
 @media(prefers-reduced-motion:reduce){.grain,.mq div{animation:none}}
 </style>
 </head>
@@ -144,7 +152,7 @@ nav .nl{display:flex!important;flex-direction:column;align-items:flex-end;gap:6p
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="about" id="about">
-  <h2 class="d rv">More than<br>just a <em>meal.</em></h2>
+  <div><div class="hk" data-k="kAbout"></div><h2 class="d rv">More than<br>just a <em>meal.</em></h2></div>
   <div class="rv"><p>Wahmy is a feeling.</p>
   <div class="stats"><div><b data-n="7">0</b><small>Burgers</small></div><div><b data-n="6">0</b><small>Combos</small></div><div><b data-n="52">0</b><small>Menu items</small></div></div></div>
 </section>
@@ -152,21 +160,21 @@ nav .nl{display:flex!important;flex-direction:column;align-items:flex-end;gap:6p
 
 <section id="menu">
   <div class="panel">
-    <div class="menuh"><h2 class="d rv">The <em>menu</em></h2><p>ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER</p></div>
+    <div class="menuh"><div><div class="hk" data-k="kMenu"></div><h2 class="d rv">The <em>menu</em></h2></div><p>ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER</p></div>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"></div>
   </div>
 </section>
 
 <section class="combos" id="combos">
-  <div class="menuh"><h2 class="d rv">Wahmy <em>combos</em></h2><p>BUILT TO BE SHARED</p></div>
+  <div class="menuh"><div><div class="hk" data-k="kCombos"></div><h2 class="d rv">Wahmy <em>combos</em></h2></div><p>BUILT TO BE SHARED</p></div>
   <div class="grid" id="grid"></div>
 </section>
-<section id="order"><div id="order-box"></div></section>
+<section id="order"><div class="hk" data-k="kOrder"></div><div id="order-box"></div></section>
 </main>
 
 <footer>
-  <h2 class="d rv">Wahmy</h2>
+  <div class="hk" data-k="kFoot"></div><h2 class="d rv">Wahmy</h2>
   <p class="big d rv">More than just a meal.</p>
   <a class="btn rv" href="#top" data-go="0">Back to top</a>
   <small>Fictional restaurant menu • All prices in EGP</small>
@@ -185,8 +193,8 @@ const DB=window.WAHMY_DATA||{cats:[],combos:[],site:{}};
 DB.site=Object.assign({sub:$('.sub p').textContent,about:$('.about p').textContent,foot:$('footer small').textContent},DB.site);
 $('.about p').textContent=DB.site.about;$('footer small').textContent=DB.site.foot;
 let LANG='en';try{LANG=localStorage.getItem('wl')==='ar'?'ar':'en'}catch(e){}
-const T={en:{about:'About',menu:'Menu',combos:'Combos',orderNow:'Order now',tag:'FOOD • DRINKS • DESSERTS',seeMenu:'See the menu',combosBtn:'Combos',scroll:'SCROLL',aboutH:'More than<br>just a <em>meal.</em>',menuH:'The <em>menu</em>',menuP:'ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER',combosH:'Wahmy <em>combos</em>',combosP:'BUILT TO BE SHARED',bigF:'More than just a meal.',top:'Back to top',st1:'Categories',st2:'Combos',st3:'Menu items',mq:'Burgers|Crispy Chicken|Pizza|Pasta|Wahmy Combos|Desserts',add:'Add',added:'Added',item:'item',items:'items',view:'View order',total:'Total',yourOrder:'Your order',empty:'Your order is empty. Tap + on any dish.',name:'Your name',phone:'Phone number',addr:'Full delivery address (street, building, floor, apartment)',area:'Area / nearby landmark',notes:'Notes (optional)',place:'Place order',cod:'Cash on delivery',card:'Card on delivery',errFields:'Please add your name, phone and address.',errPhone:'Please enter a valid phone number.',errWait:'Please wait a moment before sending again.',notOpen:'Online ordering is not open yet.',sentWA:'Opening WhatsApp. Press Send there to confirm your order.',sentMail:'Opening your email app. Press Send to confirm your order.'},
-ar:{about:'عن وهمي',menu:'القائمة',combos:'العروض',orderNow:'اطلب الآن',tag:'أكل • مشروبات • حلويات',seeMenu:'شوف القائمة',combosBtn:'العروض',scroll:'اسحب',aboutH:'أكتر من مجرد<br><em>وجبة.</em>',menuH:'قائمة <em>الطعام</em>',menuP:'كل الأسعار بالجنيه المصري · اضغط + للإضافة لطلبك',combosH:'عروض <em>وهمي</em>',combosP:'مصممة للمشاركة',bigF:'أكتر من مجرد وجبة.',top:'للأعلى',st1:'الأقسام',st2:'العروض',st3:'أصناف',mq:'برجر|فراخ كرسبي|بيتزا|مكرونة|عروض وهمي|حلويات',add:'أضف',added:'تمت الإضافة',item:'صنف',items:'أصناف',view:'عرض الطلب',total:'الإجمالي',yourOrder:'طلبك',empty:'طلبك فارغ. اضغط + على أي صنف.',name:'الاسم',phone:'رقم الموبايل',addr:'العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة)',area:'المنطقة / علامة مميزة قريبة',notes:'ملاحظات (اختياري)',place:'تأكيد الطلب',cod:'الدفع عند الاستلام (كاش)',card:'الدفع بالكارت عند الاستلام',errFields:'من فضلك اكتب الاسم والموبايل والعنوان.',errPhone:'من فضلك اكتب رقم موبايل صحيح.',errWait:'استنى لحظة قبل الإرسال مرة تانية.',notOpen:'الطلب أونلاين لسه مش متاح.',sentWA:'هيتفتح واتساب. اضغط إرسال هناك لتأكيد طلبك.',sentMail:'هيتفتح الإيميل. اضغط إرسال لتأكيد طلبك.'}};
+const T={en:{kAbout:'01 — ABOUT WAHMY',kMenu:'02 — THE MENU',kCombos:'03 — COMBOS',kOrder:'04 — DELIVERY',kFoot:'WAHMY · FOOD · DRINKS · DESSERTS',about:'About',menu:'Menu',combos:'Combos',orderNow:'Order now',tag:'FOOD • DRINKS • DESSERTS',seeMenu:'See the menu',combosBtn:'Combos',scroll:'SCROLL',aboutH:'More than<br>just a <em>meal.</em>',menuH:'The <em>menu</em>',menuP:'ALL PRICES IN EGP · TAP + TO ADD TO YOUR ORDER',combosH:'Wahmy <em>combos</em>',combosP:'BUILT TO BE SHARED',bigF:'More than just a meal.',top:'Back to top',st1:'Categories',st2:'Combos',st3:'Menu items',mq:'Burgers|Crispy Chicken|Pizza|Pasta|Wahmy Combos|Desserts',add:'Add',added:'Added',item:'item',items:'items',view:'View order',total:'Total',yourOrder:'Your order',empty:'Your order is empty. Tap + on any dish.',name:'Your name',phone:'Phone number',addr:'Full delivery address (street, building, floor, apartment)',area:'Area / nearby landmark',notes:'Notes (optional)',place:'Place order',cod:'Cash on delivery',card:'Card on delivery',errFields:'Please add your name, phone and address.',errPhone:'Please enter a valid phone number.',errWait:'Please wait a moment before sending again.',notOpen:'Online ordering is not open yet.',sentWA:'Opening WhatsApp. Press Send there to confirm your order.',sentMail:'Opening your email app. Press Send to confirm your order.'},
+ar:{kAbout:'01 — عن وهمي',kMenu:'02 — القائمة',kCombos:'03 — العروض',kOrder:'04 — التوصيل',kFoot:'وهمي · أكل · مشروبات · حلويات',about:'عن وهمي',menu:'القائمة',combos:'العروض',orderNow:'اطلب الآن',tag:'أكل • مشروبات • حلويات',seeMenu:'شوف القائمة',combosBtn:'العروض',scroll:'اسحب',aboutH:'أكتر من مجرد<br><em>وجبة.</em>',menuH:'قائمة <em>الطعام</em>',menuP:'كل الأسعار بالجنيه المصري · اضغط + للإضافة لطلبك',combosH:'عروض <em>وهمي</em>',combosP:'مصممة للمشاركة',bigF:'أكتر من مجرد وجبة.',top:'للأعلى',st1:'الأقسام',st2:'العروض',st3:'أصناف',mq:'برجر|فراخ كرسبي|بيتزا|مكرونة|عروض وهمي|حلويات',add:'أضف',added:'تمت الإضافة',item:'صنف',items:'أصناف',view:'عرض الطلب',total:'الإجمالي',yourOrder:'طلبك',empty:'طلبك فارغ. اضغط + على أي صنف.',name:'الاسم',phone:'رقم الموبايل',addr:'العنوان بالتفصيل (الشارع، العمارة، الدور، الشقة)',area:'المنطقة / علامة مميزة قريبة',notes:'ملاحظات (اختياري)',place:'تأكيد الطلب',cod:'الدفع عند الاستلام (كاش)',card:'الدفع بالكارت عند الاستلام',errFields:'من فضلك اكتب الاسم والموبايل والعنوان.',errPhone:'من فضلك اكتب رقم موبايل صحيح.',errWait:'استنى لحظة قبل الإرسال مرة تانية.',notOpen:'الطلب أونلاين لسه مش متاح.',sentWA:'هيتفتح واتساب. اضغط إرسال هناك لتأكيد طلبك.',sentMail:'هيتفتح الإيميل. اضغط إرسال لتأكيد طلبك.'}};
 const t=k=>T[LANG][k],nm=o=>LANG==='ar'&&o.a?o.a:o.n,inc=o=>LANG==='ar'&&o.ia?o.ia:o.i,site=k=>LANG==='ar'&&DB.site[k+'_a']?DB.site[k+'_a']:DB.site[k],CUR=()=>LANG==='ar'?'ج.م':'EGP';
 {const sn=[...document.querySelectorAll('[data-n]')],sl=[...document.querySelectorAll('.stats small')];[[DB.cats.length,'Categories'],[DB.combos.length,'Combos'],[DB.cats.reduce((a,c)=>a+c.items.length,0),'Menu items']].forEach(([v,l],i)=>{sn[i].dataset.n=v;sl[i].textContent=l})}
 $('#mq').innerHTML=('<span class="d">Burgers</span><span class="d">Crispy Chicken</span><span class="d">Pizza</span><span class="d">Pasta</span><span class="d">Wahmy Combos</span><span class="d">Desserts</span>').repeat(4);
@@ -360,14 +368,15 @@ sg.setAttribute('position',bs(sp,3));const stars=new THREE.Points(sg,new THREE.P
 const base={x:0,y:0};
 const lay=()=>{renderer.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();const m=W()<800;cam.position.z=m?8.4:7.4;base.x=m?0:1.55;base.y=m?1.25:0;pts.scale.setScalar(m?1:1.5)};
 lay();addEventListener('resize',lay);
-let busy=false,cyc,mx=0,my=0,sy=0;
-const next=()=>{cyc&&cyc.kill();cyc=gsap.delayedCall(4.6,()=>goTo((sceneIdx+1)%SH.length))};
-goTo=j=>{if(busy||j===sceneIdx)return;busy=true;const A=geo.attributes;A.aB.array.set(SH[j].P);A.aB.needsUpdate=true;A.cB.array.set(SH[j].C);A.cB.needsUpdate=true;U.uMix.value=0;
+let busy=false,cyc,mx=0,my=0,sy=0,want=0,inHero=true;
+const next=()=>{cyc&&cyc.kill();if(inHero)cyc=gsap.delayedCall(4.6,()=>goTo((sceneIdx+1)%SH.length))};
+goTo=j=>{want=j;if(busy||j===sceneIdx)return;busy=true;const A=geo.attributes;A.aB.array.set(SH[j].P);A.aB.needsUpdate=true;A.cB.array.set(SH[j].C);A.cB.needsUpdate=true;U.uMix.value=0;
   gsap.delayedCall(.9,()=>sceneText(j));
-  gsap.to(U.uMix,{value:1,duration:2.4,ease:'none',onComplete:()=>{A.position.array.set(SH[j].P);A.position.needsUpdate=true;A.cA.array.set(SH[j].C);A.cA.needsUpdate=true;U.uMix.value=0;busy=false;next()}})};
+  gsap.to(U.uMix,{value:1,duration:2.4,ease:'none',onComplete:()=>{A.position.array.set(SH[j].P);A.position.needsUpdate=true;A.cA.array.set(SH[j].C);A.cA.needsUpdate=true;U.uMix.value=0;busy=false;if(want!==j)goTo(want);else next()}})};
 next();
+[['.hero',null],['#about',0],['#menu',1],['#combos',2],['#order',3],['footer',4]].forEach(([sel,j])=>{const on=()=>{inHero=j===null;if(inHero){next()}else{cyc&&cyc.kill();goTo(j)}};ScrollTrigger.create({trigger:sel,start:'top 55%',end:'bottom 55%',onEnter:on,onEnterBack:on})});
 addEventListener('pointermove',e=>{mx=e.clientX/W()-.5;my=e.clientY/H()-.5});
-ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>{cv.style.opacity=1-.8*s.progress;sy=s.progress*1.6}});
+ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>{cv.style.opacity=1-.5*s.progress;sy=s.progress*.8}});
 const clock=new THREE.Clock();
 (function loop(){const t=clock.getElapsedTime();U.uT.value=t;
   pts.rotation.y+=((Math.sin(t*.35)*.5+mx*.5)-pts.rotation.y)*.05;pts.rotation.x+=((my*.2)-pts.rotation.x)*.05;
@@ -402,7 +411,7 @@ function setLang(l){
   [['#o-n','name'],['#o-p','phone'],['#o-a','addr'],['#o-r','area'],['#o-t','notes']].forEach(([q,k])=>{cp.querySelector(q).placeholder=t(k)});
   const op=cp.querySelectorAll('#o-m option');op[0].textContent=t('cod');op[1].textContent=t('card');
   cp.querySelector('#o-s').textContent=t('place');
-  sceneText(sceneIdx,true);paint();movePill(btns[cur],true);ScrollTrigger.refresh();
+  document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=t(e.dataset.k)});sceneText(sceneIdx,true);paint();movePill(btns[cur],true);ScrollTrigger.refresh();
 }
 $('#lang').onclick=()=>setLang(LANG==='ar'?'en':'ar');
 setLang(LANG);
