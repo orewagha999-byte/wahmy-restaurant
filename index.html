@@ -184,6 +184,9 @@ footer h2{color:var(--white)}
 .card::after{background:#fff;opacity:.08}.card:hover::after{opacity:.22}
 .card:hover{border-color:rgba(255,255,255,.75)!important}
 .tabs button:hover{border-color:rgba(255,255,255,.6)}
+/* decorations must not eat taps (combo Add button was covered by the big number) */
+.card .no,.card::after,.row::before{pointer-events:none}
+.card .pr{position:relative;z-index:2}
 </style>
 </head>
 <body>
