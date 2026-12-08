@@ -308,7 +308,7 @@ cp.querySelector('#o-s').onclick=()=>{
   if(cooldown>Date.now()){cn.textContent=t('errWait');return}cooldown=Date.now()+8000;
   let m='*New Wahmy order*\n\nName: '+nm+'\nPhone: '+ph+'\nAddress: '+ad+(ar?'\nArea: '+ar:'')+'\nPayment: '+pm+'\n\n';
   cart.forEach((l,k)=>{m+=l.q+'x '+k+(l.a?' / '+l.a:'')+' - '+(l.p*l.q)+' EGP\n'});
-  m+='\n*Total: '+tot()+' EGP*';const t=v('#o-t');if(t)m+='\nNotes: '+t;
+  m+='\n*Total: '+tot()+' EGP*';const nt=v('#o-t');if(nt)m+='\nNotes: '+nt;
   const a=document.createElement('a');a.href=wa()?'https://wa.me/'+wa()+'?text='+encodeURIComponent(m):'mailto:'+encodeURIComponent(DB.site.email)+'?subject='+encodeURIComponent('New Wahmy order')+'&body='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
   cn.textContent=wa()?t('sentWA'):t('sentMail');
 };
